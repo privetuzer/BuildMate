@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://buildmate-pc.netlify.app/sitemap.xml

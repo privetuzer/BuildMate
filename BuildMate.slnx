@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="BuildMate/BuildMate.vcxproj" Id="794b6941-f50b-439b-b1b1-010f46b72b68" />
+</Solution>

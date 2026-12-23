@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BuildMate — Умный конфигуратор ПК на C++</title>
+  <meta name="description" content="BuildMate — консольный конфигуратор ПК на C++ с управлением мышкой, проверкой совместимости и умным автоподбором для игр и учёбы. Скачать BuildMate.exe для Windows.">
+  <meta name="keywords" content="BuildMate, конфигуратор ПК, сборка ПК, C++, скачать BuildMate">
+  <meta name="author" content="BuildMate">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1115">
+  <link rel="canonical" href="https://buildmate-pc.netlify.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BuildMate">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="BuildMate — Умный конфигуратор ПК на C++">
+  <meta property="og:description" content="Консольный конфигуратор ПК с управлением мышкой, проверкой совместимости и умным автоподбором для игр и учёбы. Скачайте BuildMate.exe для Windows.">
+  <meta property="og:url" content="https://buildmate-pc.netlify.app/">
+  <meta property="og:image" content="https://buildmate-pc.netlify.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BuildMate — конфигуратор ПК на C++">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BuildMate — Умный конфигуратор ПК на C++">
+  <meta name="twitter:description" content="Консольный конфигуратор ПК с проверкой совместимости и автоподбором для игр и учёбы. Скачать BuildMate.exe.">
+  <meta name="twitter:image" content="https://buildmate-pc.netlify.app/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BuildMate",
+    "alternateName": "BuildMate PC Configurator",
+    "description": "BuildMate — консольный конфигуратор ПК на C++ с управлением мышкой, проверкой совместимости и умным автоподбором для игр и учёбы.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "url": "https://buildmate-pc.netlify.app/",
+    "downloadUrl": "https://buildmate-pc.netlify.app/BuildMate.exe",
+    "softwareVersion": "1.0",
+    "fileSize": "567KB",
+    "inLanguage": "ru-RU",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RUB"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #080c0f;
+      --bg-2: #0d1418;
+      --panel: #101a1f;
+      --panel-2: #0b1216;
+      --line: #1d2d34;
+      --line-soft: rgba(45, 212, 191, 0.14);
+      --text: #e8f1f3;
+      --muted: #8ea6ae;
+      --muted-2: #6b838b;
+      --teal: #2dd4bf;
+      --teal-2: #14b8a6;
+      --teal-soft: rgba(45, 212, 191, 0.10);
+      --teal-glow: rgba(45, 212, 191, 0.28);
+      --radius: 18px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      --font: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(900px 520px at 78% -8%, rgba(45, 212, 191, 0.16), transparent 62%),
+        radial-gradient(720px 420px at 8% 12%, rgba(20, 184, 166, 0.09), transparent 64%),
+        radial-gradient(600px 500px at 50% 110%, rgba(45, 212, 191, 0.07), transparent 70%),
+        linear-gradient(180deg, #090e11 0%, #080c0f 55%, #070a0c 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 20%, black, transparent 75%);
+    }
+
+    ::selection { background: rgba(45, 212, 191, 0.28); color: #ffffff; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -80px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #04110e;
+      font-weight: 700;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 14px; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 12, 15, 0.72);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.10);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(45, 212, 191, 0.22), rgba(45, 212, 191, 0.05));
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(45, 212, 191, 0.12);
+      color: var(--teal);
+    }
+    .brand-mark svg { width: 21px; height: 21px; }
+
+    .brand span b { color: var(--teal); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    .nav a { transition: color 0.18s ease; }
+    .nav a:hover, .nav a:focus-visible { color: var(--text); }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      background: rgba(45, 212, 191, 0.08);
+      color: var(--teal);
+      font-weight: 650;
+      font-size: 0.9rem;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .header-cta:hover {
+      background: rgba(45, 212, 191, 0.16);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(45, 212, 191, 0.14);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 56px;
+      align-items: center;
+      padding: 82px 0 72px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 212, 191, 0.24);
+      background: rgba(45, 212, 191, 0.06);
+      color: #a9e9df;
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.14);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.12); }
+      50% { box-shadow: 0 0 0 8px rgba(45, 212, 191, 0.03); }
+    }
+
+    .hero h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(3.15rem, 7vw, 5.1rem);
+      line-height: 0.94;
+      letter-spacing: -0.055em;
+      font-weight: 850;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(120deg, #5eead4 0%, #2dd4bf 45%, #0d9488 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 30px rgba(45, 212, 191, 0.22));
+    }
+
+    .hero-sub {
+      margin: 0 0 28px;
+      max-width: 540px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.13rem);
+    }
+    .hero-sub strong { color: #cfe8e4; font-weight: 650; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 13px;
+      font-weight: 750;
+      font-size: 1rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+
+    .btn-primary {
+      color: #04120f;
+      background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 48%, #14b8a6 100%);
+      box-shadow: 0 14px 38px rgba(45, 212, 191, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 50px rgba(45, 212, 191, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.035);
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.065);
+      border-color: rgba(45, 212, 191, 0.30);
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 24px;
+      color: var(--muted-2);
+      font-size: 0.86rem;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta svg { width: 15px; height: 15px; color: var(--teal-2); opacity: 0.9; }
+
+    /* ---------- Terminal ---------- */
+    .terminal-wrap {
+      position: relative;
+      perspective: 1200px;
+    }
+    .terminal-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 8% 4% -6% 4%;
+      z-index: -1;
+      background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.20), transparent 68%);
+      filter: blur(26px);
+    }
+
+    .terminal {
+      position: relative;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #101a1f 0%, #0a1014 100%);
+      border: 1px solid rgba(45, 212, 191, 0.20);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      transform: rotateY(-3deg) rotateX(1.5deg);
+      transition: transform 0.5s ease;
+    }
+    .terminal:hover { transform: rotateY(0deg) rotateX(0deg); }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.12);
+    }
+    .dots { display: flex; gap: 7px; }
+    .dots i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #2a3a41;
+      display: block;
+    }
+    .dots i:nth-child(1) { background: #ff5f57; }
+    .dots i:nth-child(2) { background: #febc2e; }
+    .dots i:nth-child(3) { background: #28c840; }
+    .terminal-title {
+      flex: 1;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted-2);
+      letter-spacing: 0.04em;
+      padding-right: 34px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .terminal-body {
+      padding: 15px 12px 12px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .term-head {
+      padding: 0 10px 11px;
+      color: #5eead4;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .term-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-left: 2px solid transparent;
+      border-radius: 7px;
+      color: #b9cdd3;
+      cursor: default;
+      outline: none;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+    .term-line .num {
+      width: 18px;
+      flex: none;
+      color: #547078;
+      font-weight: 700;
+    }
+    .term-line .label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .term-line .tag {
+      flex: none;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 212, 191, 0.16);
+      background: rgba(45, 212, 191, 0.05);
+      color: #72c9bd;
+      font-size: 0.66rem;
+      letter-spacing: 0.02em;
+    }
+    .term-line:hover, .term-line:focus-visible, .term-line.is-active {
+      background: rgba(45, 212, 191, 0.09);
+      border-left-color: var(--teal);
+      color: #effffb;
+      transform: translateX(3px);
+    }
+    .term-line:hover .num, .term-line.is-active .num { color: var(--teal); }
+    .term-line:hover .tag, .term-line.is-active .tag {
+      border-color: rgba(45, 212, 191, 0.42);
+      background: rgba(45, 212, 191, 0.14);
+      color: #a7f3e8;
+    }
+    .term-line.term-exit { color: #71878e; }
+
+    .terminal-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 47px;
+      margin: 10px 2px 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(45, 212, 191, 0.12);
+      background: rgba(45, 212, 191, 0.04);
+      color: #8fb6b1;
+      font-size: 0.72rem;
+      line-height: 1.45;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .terminal-note svg { width: 15px; height: 15px; flex: none; color: var(--teal); }
+    .terminal-note strong { color: #c9f5ed; font-weight: 650; }
+
+    .terminal-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px 0;
+      color: #547078;
+      font-size: 0.68rem;
+    }
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      background: var(--teal);
+      animation: blink 1.05s steps(1) infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    /* ---------- Section base ---------- */
+    section { position: relative; }
+
+    .section-head {
+      max-width: 720px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--teal);
+      font-size: 0.76rem;
+      font-weight: 750;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* ---------- Features ---------- */
+    .features { padding: 36px 0 84px; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      position: relative;
+      padding: 24px 22px 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.026), rgba(255, 255, 255, 0.008)),
+        var(--panel-2);
+      overflow: hidden;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.55), transparent);
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(45, 212, 191, 0.30);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.30);
+    }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      color: var(--teal);
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.20);
+    }
+    .feature-icon svg { width: 23px; height: 23px; }
+
+    .feature-card h3 {
+      margin: 0 0 7px;
+      font-size: 1.03rem;
+      letter-spacing: -0.01em;
+      font-weight: 720;
+    }
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- Steps ---------- */
+    .steps-section {
+      padding: 66px 0 76px;
+      border-top: 1px solid rgba(255, 255, 255, 0.045);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.025), transparent 40%);
+    }
+
+    .steps {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .steps::before {
+      content: "";
+      position: absolute;
+      top: 35px;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.28), transparent);
+    }
+
+    .step {
+      position: relative;
+      padding: 0 10px;
+      text-align: center;
+    }
+    .step-num {
+      display: grid;
+      place-items: center;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      background: radial-gradient(circle at 35% 25%, rgba(45, 212, 191, 0.20), rgba(45, 212, 191, 0.04));
+      color: var(--teal);
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 12px 34px rgba(45, 212, 191, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      font-weight: 720;
+    }
+    .step p {
+      margin: 0 auto;
+      max-width: 300px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .step code {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(45, 212, 191, 0.09);
+      color: #a7f3e8;
+      font-family: var(--mono);
+      font-size: 0.82em;
+    }
+
+    .notice {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      max-width: 780px;
+      margin: 44px auto 0;
+      padding: 16px 18px;
+      border-radius: 13px;
+      border: 1px solid rgba(45, 212, 191, 0.17);
+      background: rgba(45, 212, 191, 0.04);
+      color: #9ab7b3;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .notice svg { width: 20px; height: 20px; flex: none; color: var(--teal); margin-top: 2px; }
+    .notice strong { color: #d5f6f0; }
+
+    /* ---------- Download ---------- */
+    .download-section { padding: 86px 0 90px; }
+
+    .download-panel {
+      position: relative;
+      padding: 46px 32px 40px;
+      border-radius: 24px;
+      border: 1px solid rgba(45, 212, 191, 0.26);
+      background:
+        radial-gradient(600px 220px at 50% -10%, rgba(45, 212, 191, 0.16), transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008)),
+        var(--panel-2);
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .download-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(45, 212, 191, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 191, 0.05) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(circle at 50% 40%, black, transparent 72%);
+      opacity: 0.5;
+    }
+    .download-panel > * { position: relative; }
+
+    .download-panel h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      letter-spacing: -0.035em;
+    }
+    .download-panel p {
+      max-width: 600px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 62px;
+      padding: 0 38px;
+      border-radius: 15px;
+      color: #03110e;
+      background: linear-gradient(135deg, #6ff2dd 0%, #2dd4bf 46%, #14b8a6 100%);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 18px 48px rgba(45, 212, 191, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 26px 64px rgba(45, 212, 191, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .download-btn:active { transform: translateY(0) scale(1); }
+    .download-btn svg { width: 23px; height: 23px; }
+
+    .download-facts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 26px;
+      margin-top: 22px;
+      color: var(--muted-2);
+      font-size: 0.84rem;
+    }
+    .download-facts span { display: inline-flex; align-items: center; gap: 7px; }
+    .download-facts svg { width: 14px; height: 14px; color: var(--teal-2); }
+
+    .checksum {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 620px;
+      margin: 22px auto 0;
+      padding: 8px 10px 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(0, 0, 0, 0.24);
+      color: var(--muted-2);
+      font-size: 0.73rem;
+    }
+    .checksum code {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: #83a8a2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+    }
+    .copy-btn {
+      flex: none;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      background: rgba(45, 212, 191, 0.07);
+      color: #9de9dd;
+      font-family: var(--font);
+      font-size: 0.72rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .copy-btn:hover { background: rgba(45, 212, 191, 0.15); border-color: rgba(45, 212, 191, 0.42); }
+    .copy-btn.copied { color: #04120f; background: var(--teal); border-color: var(--teal); }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      padding: 38px 0 44px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--muted-2);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+    .footer-brand .brand-mark { width: 30px; height: 30px; border-radius: 8px; }
+    .footer-brand .brand-mark svg { width: 17px; height: 17px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { transition: color 0.16s ease; }
+    .footer-links a:hover { color: var(--teal); }
+
+    /* ---------- Reveal animation ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 42px; padding: 58px 0 52px; }
+      .hero-copy { max-width: 720px; }
+      .terminal { transform: none; }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .nav { display: none; }
+      .header-inner { min-height: 64px; }
+      .steps { grid-template-columns: 1fr; gap: 30px; }
+      .steps::before { display: none; }
+      .step { display: grid; grid-template-columns: 64px 1fr; gap: 0 16px; text-align: left; align-items: center; }
+      .step-num { width: 58px; height: 58px; margin: 0; border-radius: 16px; font-size: 1rem; }
+      .step-copy { padding: 4px 0; }
+      .step p { margin: 0; }
+      .download-panel { padding: 36px 20px 32px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 28px); }
+      .hero h1 { font-size: clamp(2.7rem, 15vw, 3.6rem); }
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .download-btn { width: 100%; padding: 0 18px; font-size: 1rem; }
+      .header-cta span { display: none; }
+      .header-cta { padding: 9px 11px; }
+      .terminal-body { font-size: 0.76rem; }
+      .term-line .tag { display: none; }
+      .checksum { align-items: stretch; flex-direction: column; }
+      .checksum code { white-space: normal; word-break: break-all; }
+      .copy-btn { align-self: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#features">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="BuildMate — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5 12 2l8 3.5v13L12 22l-8-3.5z"/>
+            <path d="M12 2v20"/>
+            <path d="m4 5.5 8 3.5 8-3.5"/>
+          </svg>
+        </span>
+        <span>Build<b>Mate</b></span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как запустить</a>
+        <a href="#download">Скачать</a>
+      </nav>
+
+      <a class="header-cta" href="#download">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/>
+        </svg>
+        <span>Скачать</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="badge"><span class="badge-dot"></span> Консольный конфигуратор ПК · Windows x64</span>
+
+        <h1 id="hero-title">Build<span class="accent">Mate</span></h1>
+
+        <p class="hero-sub">
+          Умный конфигуратор ПК на C++: <strong>автоподбор под бюджет</strong>,
+          проверка совместимости, управление мышкой и честные цены из единого каталога.
+          Без установки и лишних DLL.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/>
+            </svg>
+            Скачать BuildMate.exe
+          </a>
+          <a class="btn btn-ghost" href="#features">
+            Посмотреть возможности
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg> Windows 10 / 11</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg> 567 КБ · без установки</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Статическая сборка</span>
+        </div>
+      </div>
+
+      <div class="terminal-wrap reveal">
+        <div class="terminal" role="img" aria-label="Превью интерфейса BuildMate: главное меню конфигуратора">
+          <div class="terminal-bar">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="terminal-title">BuildMate — СБОРКА ПК</div>
+          </div>
+
+          <div class="terminal-body">
+            <div class="term-head">Главное меню: кликните по кнопке или нажмите цифру</div>
+
+            <div class="term-line is-active" tabindex="0" data-note="<strong>64 комплектующих</strong> в едином каталоге: процессоры, видеокарты, платы, память, накопители, БП и корпуса.">
+              <span class="num">1</span><span class="label">Каталог комплектующих</span><span class="tag">64 товара</span>
+            </div>
+            <div class="term-line" tabindex="0" data-note="<strong>Пошаговая сборка:</strong> программа сама проверяет сокет, тип памяти и мощность блока питания.">
+              <span class="num">2</span><span class="label">Создать сборку ПК</span><span class="tag">пошагово</span>
+            </div>
+            <div class="term-line" tabindex="0" data-note="<strong>Готовая сборка:</strong> итоговая цена, характеристики и кликабельные ссылки «Купить» в магазины.">
+              <span class="num">3</span><span class="label">Показать сборку</span><span class="tag">итог + ссылки</span>
+            </div>
+            <div class="term-line" tabindex="0" data-note="<strong>Сохранённые сборки</strong> хранятся в buildmate_save.txt рядом с программой — можно вернуться к ним позже.">
+              <span class="num">4</span><span class="label">Сохранённые сборки</span><span class="tag">save-файл</span>
+            </div>
+            <div class="term-line" tabindex="0" data-note="<strong>Магазины:</strong> DNS, Ситилинк, ОнлайнТрейд и Регард. Цены берутся из того же каталога, что и в сборке.">
+              <span class="num">5</span><span class="label">Магазины</span><span class="tag">4 магазина</span>
+            </div>
+            <div class="term-line" tabindex="0" data-note="<strong>Автоподбор под бюджет:</strong> режимы «Для игр» и «Для учёбы и работы», умный подбор под вашу сумму.">
+              <span class="num">6</span><span class="label">Автоподбор ПК под бюджет</span><span class="tag">игры / учёба</span>
+            </div>
+            <div class="term-line term-exit" tabindex="0" data-note="<strong>Выход:</strong> программа аккуратно завершает работу и сохраняет нужные данные.">
+              <span class="num">0</span><span class="label">Выход</span><span class="tag">Esc</span>
+            </div>
+
+            <div class="terminal-note" id="terminalNote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+              <span><strong>64 комплектующих</strong> в едином каталоге: процессоры, видеокарты, платы, память, накопители, БП и корпуса.</span>
+            </div>
+
+            <div class="terminal-foot"><span>C:\BuildMate&gt;</span><span class="cursor" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Возможности</span>
+          <h2 id="features-title">Всё для сборки ПК — в одном окне</h2>
+          <p>BuildMate помогает выбрать комплектующие, проверить совместимость и уложиться в бюджет. Простой интерфейс, понятные подсказки и актуальные цены.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><path d="M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="3"/></svg>
+            </div>
+            <h3>Автоподбор «Для игр»</h3>
+            <p>Подбирает видеокарту и процессор так, чтобы получить максимум производительности в играх за ваши деньги.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg>
+            </div>
+            <h3>Автоподбор «Для учёбы»</h3>
+            <p>Балансирует сборку для учёбы и работы: надёжный процессор, достаточно памяти и тихий повседневный ПК.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-5"/><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>
+            </div>
+            <h3>Проверка совместимости</h3>
+            <p>Следит за сокетом процессора, типом памяти и мощностью блока питания — несовместимые детали не попадут в сборку.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/><path d="M9 3v2M15 3v2"/></svg>
+            </div>
+            <h3>Управление мышкой</h3>
+            <p>Кнопки, подсветка при наведении и кликабельные ссылки — выбирать комплектующие удобно без запоминания команд.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>
+            </div>
+            <h3>Ссылки на магазины</h3>
+            <p>В готовой сборке есть кнопки «Купить»: DNS, Ситилинк, ОнлайнТрейд и Регард открываются в браузере одним кликом.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Единые цены</h3>
+            <p>Стоимость каждого товара хранится в одном каталоге, поэтому в магазинах, сборке и автоподборе цифры всегда совпадают.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Как запустить</span>
+          <h2 id="how-title">Три шага до готовой сборки</h2>
+          <p>Никакой установки, регистрации и дополнительных библиотек. Скачали — запустили — собрали.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <div class="step-copy">
+              <h3>Скачайте BuildMate.exe</h3>
+              <p>Нажмите кнопку «Скачать BuildMate.exe». Файл весит всего 567 КБ.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">02</div>
+            <div class="step-copy">
+              <h3>Запустите программу</h3>
+              <p>Откройте <code>BuildMate.exe</code> двойным кликом. Если Windows покажет SmartScreen — выберите «Подробнее» → «Выполнить в любом случае».</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">03</div>
+            <div class="step-copy">
+              <h3>Соберите ПК</h3>
+              <p>Выбирайте пункты мышкой или цифрами. Автоподбор подскажет сборку под ваш бюджет для игр или учёбы.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 9v5"/><path d="M12 18h.01"/></svg>
+          <div><strong>Windows может предупредить о неизвестном издателе.</strong> Это нормально для небольшой программы без цифровой подписи. BuildMate не устанавливает службы, не требует DLL и сохраняет данные только в файл <code>buildmate_save.txt</code> рядом с программой.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <div class="download-panel reveal">
+          <span class="eyebrow">Скачать бесплатно</span>
+          <h2 id="download-title">BuildMate.exe для Windows</h2>
+          <p>Автономная сборка для Windows 10 и 11 (x64). Работает без установки и без Visual C++ Redistributable — все библиотеки уже внутри.</p>
+
+          <a class="download-btn" href="BuildMate.exe" download="BuildMate.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/>
+            </svg>
+            Скачать BuildMate.exe
+          </a>
+
+          <div class="download-facts">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg> Windows 10 / 11 · x64</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg> 580 608 байт</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Без установки</span>
+          </div>
+
+          <div class="checksum">
+            <code id="shaText">SHA-256: C1202FD066106A7E853F0B04B40A277B4EBB0ADC85C1D06261328ED6216DD275</code>
+            <button class="copy-btn" id="copyBtn" type="button" aria-label="Скопировать контрольную сумму">Копировать</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5 12 2l8 3.5v13L12 22l-8-3.5z"/><path d="M12 2v20"/><path d="m4 5.5 8 3.5 8-3.5"/>
+          </svg>
+        </span>
+        <span>BuildMate — умный конфигуратор ПК на C++</span>
+      </div>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как запустить</a>
+        <a href="#download">Скачать</a>
+      </nav>
+      <span>© <span id="year">2026</span> BuildMate</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var note = document.getElementById("terminalNote");
+      var lines = document.querySelectorAll(".term-line");
+
+      function setActive(line) {
+        for (var i = 0; i < lines.length; i++) {
+          lines[i].classList.remove("is-active");
+        }
+        if (line) {
+          line.classList.add("is-active");
+          if (note && line.getAttribute("data-note")) {
+            note.innerHTML =
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>' +
+              '<span>' + line.getAttribute("data-note") + "</span>";
+          }
+        }
+      }
+
+      for (var i = 0; i < lines.length; i++) {
+        lines[i].addEventListener("mouseenter", function () { setActive(this); });
+        lines[i].addEventListener("focus", function () { setActive(this); });
+      }
+
+      // Reveal on scroll
+      var revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          for (var j = 0; j < entries.length; j++) {
+            if (entries[j].isIntersecting) {
+              entries[j].target.classList.add("in");
+              observer.unobserve(entries[j].target);
+            }
+          }
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+        for (var k = 0; k < revealItems.length; k++) {
+          observer.observe(revealItems[k]);
+        }
+      } else {
+        for (var m = 0; m < revealItems.length; m++) {
+          revealItems[m].classList.add("in");
+        }
+      }
+
+      // Copy checksum
+      var copyBtn = document.getElementById("copyBtn");
+      var shaText = document.getElementById("shaText");
+      if (copyBtn && shaText) {
+        copyBtn.addEventListener("click", function () {
+          var text = shaText.textContent.replace(/^SHA-256:\s*/i, "").trim();
+          function done() {
+            copyBtn.textContent = "Скопировано";
+            copyBtn.classList.add("copied");
+            setTimeout(function () {
+              copyBtn.textContent = "Копировать";
+              copyBtn.classList.remove("copied");
+            }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {});
+          } else {
+            var area = document.createElement("textarea");
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(area);
+          }
+        });
+      }
+
+      var year = document.getElementById("year");
+      if (year) { year.textContent = String(new Date().getFullYear()); }
+    })();
+  </script>
+</body>
+</html>
